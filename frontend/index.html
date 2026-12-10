@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Application Management System</title>
+</head>    
+<body>
+    <h1>Application Management System</h1>
+    <label>Applicant Name:</label>
+    <input type="text" id="name">
+    <br><br>
+    <label>Email Address:</label>
+    <input type="email" id="email">
+    <br><br>
+    <label>Application Description:</label>
+    <textarea id="description"></textarea>
+    <br><br>
+    <button type="button" id="submitBtn">Submit Application</button>
+
+    <h2>Submitted Applications</h2>
+
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Description</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody id="applicationList">
+
+        </tbody>
+    </table>
+
+    <script src="script.js"></script>
+</body>
+</html>
