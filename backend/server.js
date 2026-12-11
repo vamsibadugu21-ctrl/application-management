@@ -21,11 +21,46 @@ app.get("/health", (req,res) => {
 app.post("/applications", async (req,res) => {
   try {
 
+    const { name, email, description } = req.body || {};
+
+    if(typeof name!== "string" || name.trim() === "") {
+        return res.status(400).json({
+            message: "Applicant name  is required"
+        });
+    }
+
+    const nameRegex = /^[a-zA-Z ]+$/;
+    if(!nameRegex.test(name.trim())) {
+        return res.status(400).json({
+            message: "Invalid applicant name"
+        });
+    }
+
+    if(typeof email !== "string" || email.trim() === "") {
+        return res.status(400).json({
+            message: "Email is required"
+        });
+    }
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if(!emailRegex.test(email.trim())) {
+        return res.status(400).json({
+            message: "Invalid email address"
+        });
+    }
+
+    if(typeof description !== "string" || description.trim() === "") {
+        return res.status(400).json({
+            message: "Application description is required"
+        });
+    }
+
     const application = {
 
-        name: req.body.name,
-        email: req.body.email,
-        description: req.body.description,
+        name: name.trim(),
+        email: email.trim(),
+        description: description.trim(),
         status: "Submitted"
     };
     
